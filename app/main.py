@@ -135,3 +135,9 @@ def submit_attempt(quiz_id: int, data: AttemptIn):
 def list_results():
     # The teacher can see all student results.
     return results
+
+# This must stay at the very END of the file.
+# It tells the server: "any address that is not /api/... should show the files in the web folder".
+from fastapi.staticfiles import StaticFiles
+
+app.mount("/", StaticFiles(directory="web", html=True), name="web")

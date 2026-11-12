@@ -1,0 +1,49 @@
+/* This file controls colors, spacing and fonts. */
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #1d2433;
+  margin: 0;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  margin: 4px 0 12px;
+  box-sizing: border-box;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  font-size: 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #2f5bea;
+  color: white;
+  cursor: pointer;
+}
+
+.question {
+  background: white;
+  border: 1px solid #dde3ee;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.option {
+  display: block;
+  padding: 8px;
+  cursor: pointer;
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Room</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Quiz Room</h1>
+
+    <!-- Screen 1: the student types a name and chooses a quiz -->
+    <section id="screen-list">
+      <label for="student-name">Your name</label>
+      <input id="student-name" type="text" placeholder="Full name">
+      <h2>Available quizzes</h2>
+      <div id="quiz-list"></div>
+      <p id="list-message"></p>
+    </section>
+
+    <!-- Screen 2: the student answers the questions -->
+    <section id="screen-quiz" hidden>
+      <h2 id="quiz-title"></h2>
+      <div id="questions"></div>
+      <button id="submit-btn">Submit answers</button>
+      <p id="quiz-message"></p>
+    </section>
+
+    <!-- Screen 3: the score -->
+    <section id="screen-result" hidden>
+      <h2>Your result</h2>
+      <p id="result-text"></p>
+      <button id="back-btn">Back to quizzes</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
