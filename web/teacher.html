@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Room - Teacher</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* A few extra styles that only this page needs. */
+    textarea { width: 100%; min-height: 140px; padding: 10px; font-size: 1rem; box-sizing: border-box; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #dde3ee; }
+    .error { color: #c0392b; }
+    .ok { color: #12805c; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Teacher page</h1>
+    <p><a href="index.html">Go to the student page</a></p>
+
+    <!-- Create a quiz by pasting text -->
+    <section>
+      <h2>Create a quiz from text</h2>
+      <label for="quiz-title">Quiz title</label>
+      <input id="quiz-title" type="text" placeholder="e.g. Math">
+
+      <label for="quiz-text">Questions (one per line)</label>
+      <textarea id="quiz-text" placeholder="Q: 2 + 2 = ? | A) 3; B) 4; C) 5 | ans=B"></textarea>
+      <p>Format: <code>Q: question | A) option; B) option | ans=B</code></p>
+
+      <button id="create-btn">Create quiz</button>
+      <p id="create-message"></p>
+    </section>
+
+    <!-- The quizzes that exist -->
+    <section>
+      <h2>Existing quizzes</h2>
+      <ul id="quiz-list"></ul>
+    </section>
+
+    <!-- What students scored -->
+    <section>
+      <h2>Student results</h2>
+      <button id="refresh-btn">Refresh results</button>
+      <table>
+        <thead>
+          <tr><th>Student</th><th>Quiz</th><th>Score</th></tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+      <p id="results-message"></p>
+    </section>
+  </main>
+
+  <script src="teacher.js"></script>
+</body>
+</html>

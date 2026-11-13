@@ -1,7 +1,8 @@
-# This file saves quizzes to JSON files and loads them back.
+# This file saves quizzes and student results to JSON files and loads them back.
 # Turning objects into text for storing is called "serialization".
 
 import json
+import os
 
 from core.logger import get_logger
 from core.questions import Question
@@ -46,3 +47,17 @@ def load_quiz(path):
         quiz = quiz_from_dict(json.load(f))
     log.info("Quiz '%s' loaded from %s", quiz.title, path)
     return quiz
+
+
+def save_results(results, path):
+    # The results are already plain data (a list of dictionaries), so we can save them directly.
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(results, f, indent=4, ensure_ascii=False)
+
+
+def load_results(path):
+    # On the very first run the file does not exist yet, so we start with an empty list.
+    if not os.path.exists(path):
+        return []
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)

@@ -3,22 +3,25 @@
 import os
 
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from core.importer import parse_text
 from core.logger import get_logger
 from core.questions import Question
 from core.quiz import Quiz
-from core.storage import load_quiz, save_quiz
+from core.storage import load_quiz, save_quiz, load_results, save_results
 
 app = FastAPI(title="Quiz Room")
 log = get_logger()
 
-DATA_DIR = "data"          # quizzes are saved here as JSON files
+DATA_DIR = "data"          # quizzes and results are saved here as JSON files
 os.makedirs(DATA_DIR, exist_ok=True)
 
-quizzes = {}               # quiz id -> Quiz object
-results = []               # list of student results (kept in memory for now)
+RESULTS_FILE = os.path.join(DATA_DIR, "results.json")
+
+quizzes = {}                           # quiz id -> Quiz object
+results = load_results(RESULTS_FILE)   # student results, loaded from the file
 
 
 def quiz_path(quiz_id):
@@ -27,8 +30,9 @@ def quiz_path(quiz_id):
 
 def load_all():
     # When the server starts, load every saved quiz from the data folder.
+    # Quiz files have a number as a name (1.json, 2.json), so we skip results.json.
     for name in os.listdir(DATA_DIR):
-        if name.endswith(".json"):
+        if name.endswith(".json") and name[:-5].isdigit():
             quizzes[int(name[:-5])] = load_quiz(os.path.join(DATA_DIR, name))
 
 
@@ -127,6 +131,7 @@ def submit_attempt(quiz_id: int, data: AttemptIn):
     score = quiz.score(data.answers)
     total = len(quiz.questions)
     results.append({"name": data.name, "quiz": quiz.title, "score": score, "total": total})
+    save_results(results, RESULTS_FILE)   # write the results to the file
     log.info("%s scored %s/%s on '%s'", data.name, score, total, quiz.title)
     return {"score": score, "total": total}
 
@@ -136,8 +141,7 @@ def list_results():
     # The teacher can see all student results.
     return results
 
-# This must stay at the very END of the file.
-# It tells the server: "any address that is not /api/... should show the files in the web folder".
-from fastapi.staticfiles import StaticFiles
 
+# This must stay at the very END of the file.
+# Any address that is not /api/... shows the files in the web folder.
 app.mount("/", StaticFiles(directory="web", html=True), name="web")
