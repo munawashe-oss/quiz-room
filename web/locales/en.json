@@ -1,0 +1,16 @@
+{
+  "title": "Quiz Room",
+  "language": "Language",
+  "teacher_link": "Teacher page",
+  "your_name": "Your name",
+  "name_placeholder": "Full name",
+  "available_quizzes": "Available quizzes",
+  "no_quizzes": "No quizzes yet.",
+  "type_name_first": "Please type your name first.",
+  "questions_count": "Questions: {count}",
+  "submit": "Submit answers",
+  "answer_question": "Please answer question {number}.",
+  "result_title": "Your result",
+  "result_text": "{name}, you scored {score} out of {total}.",
+  "back": "Back to quizzes"
+}

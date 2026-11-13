@@ -8,14 +8,21 @@
 </head>
 <body>
   <main>
-    <h1>Quiz Room</h1>
-      <p><a href="teacher.html">Teacher page</a></p>
+    <!-- The language chooser -->
+    <label for="lang-select" data-i18n="language">Language</label>
+    <select id="lang-select">
+      <option value="en">English</option>
+      <option value="ru">Русский</option>
+    </select>
+
+    <h1 data-i18n="title">Quiz Room</h1>
+    <p><a href="teacher.html" data-i18n="teacher_link">Teacher page</a></p>
 
     <!-- Screen 1: the student types a name and chooses a quiz -->
     <section id="screen-list">
-      <label for="student-name">Your name</label>
-      <input id="student-name" type="text" placeholder="Full name">
-      <h2>Available quizzes</h2>
+      <label for="student-name" data-i18n="your_name">Your name</label>
+      <input id="student-name" type="text" data-i18n-placeholder="name_placeholder" placeholder="Full name">
+      <h2 data-i18n="available_quizzes">Available quizzes</h2>
       <div id="quiz-list"></div>
       <p id="list-message"></p>
     </section>
@@ -24,18 +31,19 @@
     <section id="screen-quiz" hidden>
       <h2 id="quiz-title"></h2>
       <div id="questions"></div>
-      <button id="submit-btn">Submit answers</button>
+      <button id="submit-btn" data-i18n="submit">Submit answers</button>
       <p id="quiz-message"></p>
     </section>
 
     <!-- Screen 3: the score -->
     <section id="screen-result" hidden>
-      <h2>Your result</h2>
+      <h2 data-i18n="result_title">Your result</h2>
       <p id="result-text"></p>
-      <button id="back-btn">Back to quizzes</button>
+      <button id="back-btn" data-i18n="back">Back to quizzes</button>
     </section>
   </main>
 
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

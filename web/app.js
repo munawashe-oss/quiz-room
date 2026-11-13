@@ -1,4 +1,5 @@
-// This file makes the page work. It talks to our server using fetch().
+// This file makes the student page work. It talks to our server using fetch().
+// Every visible message uses t("key") so it can appear in English or Russian.
 
 let currentQuizId = null;   // which quiz the student is taking
 let questionCount = 0;      // how many questions it has
@@ -18,14 +19,14 @@ async function loadQuizzes() {
   box.innerHTML = "";
 
   if (quizzes.length === 0) {
-    document.getElementById("list-message").textContent = "No quizzes yet.";
+    document.getElementById("list-message").textContent = t("no_quizzes");
     return;
   }
   document.getElementById("list-message").textContent = "";
 
   for (const quiz of quizzes) {
     const button = document.createElement("button");
-    button.textContent = quiz.title + " (" + quiz.count + " questions)";
+    button.textContent = quiz.title + " (" + t("questions_count", { count: quiz.count }) + ")";
     button.onclick = () => startQuiz(quiz.id);
     box.appendChild(button);
   }
@@ -35,7 +36,7 @@ async function loadQuizzes() {
 async function startQuiz(quizId) {
   const name = document.getElementById("student-name").value.trim();
   if (!name) {
-    document.getElementById("list-message").textContent = "Please type your name first.";
+    document.getElementById("list-message").textContent = t("type_name_first");
     return;
   }
 
@@ -83,7 +84,7 @@ async function submitAnswers() {
   for (let i = 0; i < questionCount; i++) {
     const chosen = document.querySelector('input[name="q' + i + '"]:checked');
     if (!chosen) {
-      document.getElementById("quiz-message").textContent = "Please answer question " + (i + 1) + ".";
+      document.getElementById("quiz-message").textContent = t("answer_question", { number: i + 1 });
       return;
     }
     answers.push(Number(chosen.value));
@@ -98,11 +99,20 @@ async function submitAnswers() {
   const result = await response.json();
 
   document.getElementById("result-text").textContent =
-    name + ", you scored " + result.score + " out of " + result.total + ".";
+    t("result_text", { name: name, score: result.score, total: result.total });
   show("screen-result");
+}
+
+// Called by i18n.js after the language changes: redraw the quiz buttons.
+function onLanguageChanged() {
+  loadQuizzes();
 }
 
 document.getElementById("submit-btn").onclick = submitAnswers;
 document.getElementById("back-btn").onclick = () => { show("screen-list"); loadQuizzes(); };
 
-loadQuizzes();
+// Set up the language chooser and start the page in the saved language.
+const languageSelect = document.getElementById("lang-select");
+languageSelect.value = currentLanguage();
+languageSelect.onchange = () => setLanguage(languageSelect.value);
+setLanguage(currentLanguage());

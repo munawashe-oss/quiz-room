@@ -1,0 +1,16 @@
+{
+  "title": "Викторина",
+  "language": "Язык",
+  "teacher_link": "Страница преподавателя",
+  "your_name": "Ваше имя",
+  "name_placeholder": "Фамилия и имя",
+  "available_quizzes": "Доступные викторины",
+  "no_quizzes": "Викторин пока нет.",
+  "type_name_first": "Сначала введите своё имя.",
+  "questions_count": "Вопросов: {count}",
+  "submit": "Отправить ответы",
+  "answer_question": "Пожалуйста, ответьте на вопрос {number}.",
+  "result_title": "Ваш результат",
+  "result_text": "{name}, ваш результат: {score} из {total}.",
+  "back": "Назад к списку"
+}
