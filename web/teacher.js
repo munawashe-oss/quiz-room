@@ -1,4 +1,29 @@
 // This file makes the teacher page work.
+// Visible text uses t("key"), and dates and percentages are formatted for the chosen language.
+
+// The "locale" tells the browser how to write dates and numbers.
+function currentLocale() {
+  return currentLanguage() === "ru" ? "ru-RU" : "en-GB";
+}
+
+// Turn the stored ISO date (2026-11-13T14:05:00) into a readable date for this language.
+function formatDate(isoText) {
+  if (!isoText) {
+    return "-";   // older results have no date
+  }
+  return new Date(isoText).toLocaleString(currentLocale(), {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+}
+
+// Turn 0.5 into "50%" (English) or "50 %" (Russian).
+function formatPercent(score, total) {
+  if (!total) {
+    return "-";
+  }
+  return new Intl.NumberFormat(currentLocale(), { style: "percent" }).format(score / total);
+}
 
 // Send the pasted text to the server. The server uses the regex importer to build the questions.
 async function createQuiz() {
@@ -8,7 +33,7 @@ async function createQuiz() {
 
   if (!title || !text.trim()) {
     message.className = "error";
-    message.textContent = "Please type a title and at least one question.";
+    message.textContent = t("fill_in");
     return;
   }
 
@@ -21,14 +46,14 @@ async function createQuiz() {
 
   if (response.ok) {
     message.className = "ok";
-    message.textContent = "Quiz created with " + data.count + " questions.";
+    message.textContent = t("quiz_created", { count: data.count });
     document.getElementById("quiz-title").value = "";
     document.getElementById("quiz-text").value = "";
     loadQuizzes();
   } else {
-    // If a line has the wrong format, the server explains which one.
+    // If a line has the wrong format, the server explains which one (in English).
     message.className = "error";
-    message.textContent = "Could not create the quiz: " + data.detail;
+    message.textContent = t("create_failed", { detail: data.detail });
   }
 }
 
@@ -41,7 +66,7 @@ async function loadQuizzes() {
 
   for (const quiz of quizzes) {
     const item = document.createElement("li");
-    item.textContent = quiz.title + " (" + quiz.count + " questions)";
+    item.textContent = quiz.title + " (" + t("questions_count", { count: quiz.count }) + ")";
     list.appendChild(item);
   }
 }
@@ -54,11 +79,17 @@ async function loadResults() {
   body.innerHTML = "";
 
   document.getElementById("results-message").textContent =
-    results.length === 0 ? "No results yet." : "";
+    results.length === 0 ? t("no_results") : "";
 
   for (const result of results) {
     const row = document.createElement("tr");
-    const values = [result.name, result.quiz, result.score + " / " + result.total];
+    const values = [
+      result.name,
+      result.quiz,
+      result.score + " / " + result.total,
+      formatPercent(result.score, result.total),
+      formatDate(result.date),
+    ];
     for (const value of values) {
       const cell = document.createElement("td");
       cell.textContent = value;
@@ -68,8 +99,17 @@ async function loadResults() {
   }
 }
 
+// Called by i18n.js after the language changes: redraw the lists and the table.
+function onLanguageChanged() {
+  loadQuizzes();
+  loadResults();
+}
+
 document.getElementById("create-btn").onclick = createQuiz;
 document.getElementById("refresh-btn").onclick = loadResults;
 
-loadQuizzes();
-loadResults();
+// Set up the language chooser and start the page in the saved language.
+const languageSelect = document.getElementById("lang-select");
+languageSelect.value = currentLanguage();
+languageSelect.onchange = () => setLanguage(languageSelect.value);
+setLanguage(currentLanguage());

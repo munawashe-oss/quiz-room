@@ -1,6 +1,7 @@
 # This is the web server. It connects the browser to our quiz code.
 
 import os
+from datetime import datetime
 
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -130,7 +131,15 @@ def submit_attempt(quiz_id: int, data: AttemptIn):
     quiz = get_quiz_or_404(quiz_id)
     score = quiz.score(data.answers)
     total = len(quiz.questions)
-    results.append({"name": data.name, "quiz": quiz.title, "score": score, "total": total})
+    results.append({
+        "name": data.name,
+        "quiz": quiz.title,
+        "score": score,
+        "total": total,
+        # The date is stored in a neutral format (ISO). The web page
+        # shows it in the format of the chosen language.
+        "date": datetime.now().isoformat(timespec="seconds"),
+    })
     save_results(results, RESULTS_FILE)   # write the results to the file
     log.info("%s scored %s/%s on '%s'", data.name, score, total, quiz.title)
     return {"score": score, "total": total}

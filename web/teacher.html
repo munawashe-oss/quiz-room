@@ -16,36 +16,49 @@
 </head>
 <body>
   <main>
-    <h1>Teacher page</h1>
-    <p><a href="index.html">Go to the student page</a></p>
+    <!-- The language chooser -->
+    <label for="lang-select" data-i18n="language">Language</label>
+    <select id="lang-select">
+      <option value="en">English</option>
+      <option value="ru">Русский</option>
+    </select>
+
+    <h1 data-i18n="teacher_title">Teacher page</h1>
+    <p><a href="index.html" data-i18n="student_link">Go to the student page</a></p>
 
     <!-- Create a quiz by pasting text -->
     <section>
-      <h2>Create a quiz from text</h2>
-      <label for="quiz-title">Quiz title</label>
-      <input id="quiz-title" type="text" placeholder="e.g. Math">
+      <h2 data-i18n="create_heading">Create a quiz from text</h2>
+      <label for="quiz-title" data-i18n="quiz_title_label">Quiz title</label>
+      <input id="quiz-title" type="text" data-i18n-placeholder="quiz_title_placeholder" placeholder="e.g. Math">
 
-      <label for="quiz-text">Questions (one per line)</label>
+      <label for="quiz-text" data-i18n="questions_label">Questions (one per line)</label>
       <textarea id="quiz-text" placeholder="Q: 2 + 2 = ? | A) 3; B) 4; C) 5 | ans=B"></textarea>
-      <p>Format: <code>Q: question | A) option; B) option | ans=B</code></p>
+      <p><span data-i18n="format_hint">Format:</span> <code>Q: question | A) option; B) option | ans=B</code></p>
 
-      <button id="create-btn">Create quiz</button>
+      <button id="create-btn" data-i18n="create_btn">Create quiz</button>
       <p id="create-message"></p>
     </section>
 
     <!-- The quizzes that exist -->
     <section>
-      <h2>Existing quizzes</h2>
+      <h2 data-i18n="existing_quizzes">Existing quizzes</h2>
       <ul id="quiz-list"></ul>
     </section>
 
     <!-- What students scored -->
     <section>
-      <h2>Student results</h2>
-      <button id="refresh-btn">Refresh results</button>
+      <h2 data-i18n="results_heading">Student results</h2>
+      <button id="refresh-btn" data-i18n="refresh">Refresh results</button>
       <table>
         <thead>
-          <tr><th>Student</th><th>Quiz</th><th>Score</th></tr>
+          <tr>
+            <th data-i18n="col_student">Student</th>
+            <th data-i18n="col_quiz">Quiz</th>
+            <th data-i18n="col_score">Score</th>
+            <th data-i18n="col_percent">Percent</th>
+            <th data-i18n="col_date">Date</th>
+          </tr>
         </thead>
         <tbody id="results-body"></tbody>
       </table>
@@ -53,6 +66,7 @@
     </section>
   </main>
 
+  <script src="i18n.js"></script>
   <script src="teacher.js"></script>
 </body>
 </html>
