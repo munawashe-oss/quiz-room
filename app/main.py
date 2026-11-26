@@ -153,4 +153,7 @@ def list_results():
 
 # This must stay at the very END of the file.
 # Any address that is not /api/... shows the files in the web folder.
-app.mount("/", StaticFiles(directory="web", html=True), name="web")
+from pathlib import Path
+
+WEB_DIR = Path(__file__).resolve().parent.parent / "web"   # the web folder, wherever the app is installed
+app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")

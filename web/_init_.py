@@ -1,0 +1,1 @@
+# This file makes the web folder part of the installation package.

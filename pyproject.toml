@@ -1,0 +1,21 @@
+# This file describes our program to the package manager (pip).
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quiz-room"
+version = "1.0.0"
+description = "Web application for student-teacher quizzes with automatic grading"
+requires-python = ">=3.10"
+dependencies = ["fastapi", "uvicorn"]
+
+[project.scripts]
+quiz-room = "app.cli:main"
+
+[tool.setuptools]
+packages = ["core", "app", "web"]
+
+[tool.setuptools.package-data]
+web = ["*.html", "*.css", "*.js", "locales/*.json"]
