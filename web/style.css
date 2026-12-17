@@ -1,49 +1,164 @@
-/* This file controls colors, spacing and fonts. */
+/* Quiz Room - modern look. This file controls colors, spacing and fonts. */
+
+:root {
+  --brand: #4f46e5;
+  --brand2: #7c3aed;
+  --text: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --ok: #16a34a;
+  --bad: #dc2626;
+}
+
+[hidden] { display: none !important; }
 
 body {
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  color: #1d2433;
   margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, #eef2ff 0%, #f8fafc 60%, #fdf4ff 100%) fixed;
 }
 
 main {
-  max-width: 640px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 16px;
+  padding: 20px 16px 48px;
 }
 
-input[type="text"] {
+h1 {
+  font-size: 2.3rem;
+  margin: 12px 0 4px;
+  background: linear-gradient(135deg, var(--brand), var(--brand2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+h2 { font-size: 1.25rem; margin: 0 0 12px; }
+
+a { color: var(--brand); font-weight: 600; }
+
+label { display: block; font-weight: 600; margin-top: 8px; }
+
+/* Each part of the page is a white card */
+section {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.08);
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+input[type="text"], select, textarea {
   width: 100%;
-  padding: 10px;
+  padding: 12px;
   font-size: 1rem;
-  margin: 4px 0 12px;
+  margin: 6px 0 12px;
   box-sizing: border-box;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  font-family: inherit;
+}
+
+select { width: auto; margin-bottom: 4px; }
+
+input[type="text"]:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
 }
 
 button {
   display: block;
   width: 100%;
-  padding: 12px;
-  margin: 8px 0;
+  padding: 14px;
+  margin: 10px 0;
   font-size: 1rem;
-  border: 0;
-  border-radius: 8px;
-  background: #2f5bea;
+  font-weight: 600;
   color: white;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--brand), var(--brand2));
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
   cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
+button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(79, 70, 229, 0.35); }
+button:active { transform: scale(0.98); }
+
+/* A question card */
 .question {
   background: white;
-  border: 1px solid #dde3ee;
-  border-radius: 10px;
-  padding: 12px;
-  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--brand);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 14px 0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
 }
 
+.question strong { display: block; font-size: 1.1rem; margin-bottom: 8px; }
+
+/* Answer options look like cards and light up when chosen */
 .option {
-  display: block;
-  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin: 8px 0;
+  font-weight: 400;
+  border: 2px solid var(--line);
+  border-radius: 10px;
   cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.option:hover { border-color: var(--brand); background: #f5f3ff; }
+.option:has(input:checked) { border-color: var(--brand); background: #e0e7ff; font-weight: 600; }
+.option input { accent-color: var(--brand); width: 18px; height: 18px; }
+
+/* Messages and the score */
+#list-message, #quiz-message { color: var(--bad); font-weight: 600; }
+.error { color: var(--bad); font-weight: 600; }
+.ok { color: var(--ok); font-weight: 600; }
+
+#result-text {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--brand);
+  padding: 24px 8px;
+}
+
+/* Teacher page: results table and code sample */
+table {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+thead th {
+  background: linear-gradient(135deg, var(--brand), var(--brand2));
+  color: white;
+}
+
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:hover { background: #eef2ff; }
+
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; }
+
+ul { padding-left: 20px; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.8rem; }
+  section { padding: 16px; }
 }
