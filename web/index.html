@@ -7,16 +7,29 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <!-- The language chooser -->
-    <label for="lang-select" data-i18n="language">Language</label>
-    <select id="lang-select">
-      <option value="en">English</option>
-      <option value="ru">Русский</option>
-    </select>
+  <!-- Top bar with logo, language chooser and link to the teacher page -->
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="logo">Q</span><span data-i18n="title">Quiz Room</span></a>
+    <nav>
+      <label for="lang-select" class="sr-only" data-i18n="language">Language</label>
+      <select id="lang-select">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+      </select>
+      <a class="pill" href="teacher.html" data-i18n="teacher_link">Teacher page</a>
+    </nav>
+  </header>
 
-    <h1 data-i18n="title">Quiz Room</h1>
-    <p><a href="teacher.html" data-i18n="teacher_link">Teacher page</a></p>
+  <main>
+    <section class="hero">
+      <h1 data-i18n="hero_title">Quizzes made simple.</h1>
+      <p data-i18n="hero_text">Create a quiz in seconds, share it with your students and see the results instantly.</p>
+      <ul class="badges">
+        <li data-i18n="badge_1">⚡ Instant grading</li>
+        <li data-i18n="badge_2">🌍 English & Russian</li>
+        <li data-i18n="badge_3">📱 Works on any device</li>
+      </ul>
+    </section>
 
     <!-- Screen 1: the student types a name and chooses a quiz -->
     <section id="screen-list">
@@ -42,6 +55,8 @@
       <button id="back-btn" data-i18n="back">Back to quizzes</button>
     </section>
   </main>
+
+  <div class="footer">© 2026 Quiz Room</div>
 
   <script src="i18n.js"></script>
   <script src="app.js"></script>

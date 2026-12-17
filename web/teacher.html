@@ -5,26 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quiz Room - Teacher</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* A few extra styles that only this page needs. */
-    textarea { width: 100%; min-height: 140px; padding: 10px; font-size: 1rem; box-sizing: border-box; }
-    table { width: 100%; border-collapse: collapse; background: white; }
-    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #dde3ee; }
-    .error { color: #c0392b; }
-    .ok { color: #12805c; }
-  </style>
 </head>
 <body>
-  <main>
-    <!-- The language chooser -->
-    <label for="lang-select" data-i18n="language">Language</label>
-    <select id="lang-select">
-      <option value="en">English</option>
-      <option value="ru">Русский</option>
-    </select>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="logo">Q</span><span data-i18n="title">Quiz Room</span></a>
+    <nav>
+      <label for="lang-select" class="sr-only" data-i18n="language">Language</label>
+      <select id="lang-select">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+      </select>
+      <a class="pill" href="index.html" data-i18n="student_link">Student page</a>
+    </nav>
+  </header>
 
-    <h1 data-i18n="teacher_title">Teacher page</h1>
-    <p><a href="index.html" data-i18n="student_link">Go to the student page</a></p>
+  <main>
+    <section class="hero">
+      <h1 data-i18n="teacher_title">Teacher page</h1>
+    </section>
 
     <!-- Create a quiz by pasting text -->
     <section>
@@ -65,6 +63,8 @@
       <p id="results-message"></p>
     </section>
   </main>
+
+  <div class="footer">© 2026 Quiz Room</div>
 
   <script src="i18n.js"></script>
   <script src="teacher.js"></script>

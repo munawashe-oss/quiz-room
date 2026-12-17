@@ -1,9 +1,9 @@
-/* Quiz Room - modern look. This file controls colors, spacing and fonts. */
+/* Quiz Room - professional look */
 
 :root {
   --brand: #4f46e5;
   --brand2: #7c3aed;
-  --text: #1e293b;
+  --text: #0f172a;
   --muted: #64748b;
   --line: #e2e8f0;
   --ok: #16a34a;
@@ -12,153 +12,168 @@
 
 [hidden] { display: none !important; }
 
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
   min-height: 100vh;
   font-family: "Segoe UI", system-ui, Arial, sans-serif;
   color: var(--text);
-  background: linear-gradient(160deg, #eef2ff 0%, #f8fafc 60%, #fdf4ff 100%) fixed;
+  background:
+    radial-gradient(900px 400px at 85% -10%, #e0e7ff 0%, transparent 60%),
+    radial-gradient(700px 400px at -10% 10%, #fae8ff 0%, transparent 55%),
+    #f8fafc;
+  background-attachment: fixed;
 }
 
-main {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 20px 16px 48px;
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none;
+}
+
+.logo {
+  display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 10px;
+  color: white; font-weight: 800;
+  background: linear-gradient(135deg, var(--brand), var(--brand2));
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.35);
+}
+
+.topbar nav { display: flex; align-items: center; gap: 10px; }
+
+.pill {
+  padding: 8px 16px; border-radius: 999px;
+  color: var(--brand); background: #eef2ff;
+  font-weight: 700; text-decoration: none; font-size: 0.95rem;
+}
+.pill:hover { background: #e0e7ff; }
+
+.topbar select {
+  width: auto; margin: 0; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 999px; background: white;
+  font-size: 0.95rem; font-weight: 600;
+}
+
+main { max-width: 760px; margin: 0 auto; padding: 8px 16px 40px; }
+
+/* ---------- Hero ---------- */
+section.hero {
+  background: none; border: none; box-shadow: none;
+  text-align: center; padding: 36px 8px 8px;
 }
 
 h1 {
-  font-size: 2.3rem;
-  margin: 12px 0 4px;
+  margin: 0 0 10px; font-size: 2.6rem; line-height: 1.15;
   background: linear-gradient(135deg, var(--brand), var(--brand2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.hero p { margin: 0 auto 18px; max-width: 520px; color: var(--muted); font-size: 1.1rem; }
+
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; padding: 0; margin: 0 0 8px; }
+.badges li {
+  padding: 8px 14px; border-radius: 999px; background: white;
+  border: 1px solid var(--line); font-weight: 600; font-size: 0.92rem;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
 }
 
 h2 { font-size: 1.25rem; margin: 0 0 12px; }
 
-a { color: var(--brand); font-weight: 600; }
-
-label { display: block; font-weight: 600; margin-top: 8px; }
-
-/* Each part of the page is a white card */
+/* ---------- Cards ---------- */
 section {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 20px;
-  margin: 16px 0;
-  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.08);
+  background: white; border: 1px solid var(--line); border-radius: 18px;
+  padding: 22px; margin: 18px 0;
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.08);
   animation: fadeIn 0.4s ease;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+label { display: block; font-weight: 600; margin-top: 8px; }
+
+input[type="text"], textarea {
+  width: 100%; padding: 13px; font-size: 1rem; margin: 6px 0 12px;
+  border: 2px solid var(--line); border-radius: 12px; font-family: inherit; background: #fbfdff;
 }
+textarea { min-height: 140px; }
 
-input[type="text"], select, textarea {
-  width: 100%;
-  padding: 12px;
-  font-size: 1rem;
-  margin: 6px 0 12px;
-  box-sizing: border-box;
-  border: 2px solid var(--line);
-  border-radius: 10px;
-  font-family: inherit;
-}
-
-select { width: auto; margin-bottom: 4px; }
-
-input[type="text"]:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--brand);
-  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+input[type="text"]:focus, textarea:focus, select:focus {
+  outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
 }
 
 button {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  margin: 10px 0;
-  font-size: 1rem;
-  font-weight: 600;
-  color: white;
-  border: 0;
-  border-radius: 12px;
+  display: block; width: 100%; padding: 14px; margin: 10px 0;
+  font-size: 1rem; font-weight: 700; color: white; border: 0; border-radius: 12px;
   background: linear-gradient(135deg, var(--brand), var(--brand2));
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
-  cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+  cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
 }
-
-button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(79, 70, 229, 0.35); }
+button:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(79, 70, 229, 0.38); }
 button:active { transform: scale(0.98); }
 
-/* A question card */
-.question {
-  background: white;
-  border: 1px solid var(--line);
-  border-left: 6px solid var(--brand);
-  border-radius: 12px;
-  padding: 16px;
-  margin: 14px 0;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+/* ---------- Quiz list as cards ---------- */
+#quiz-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+#quiz-list button {
+  margin: 0; text-align: left; padding: 18px; color: var(--text); background: white;
+  border: 2px solid var(--line); box-shadow: none; font-size: 1.05rem;
 }
+#quiz-list button::before { content: "\1F4DD"; display: block; font-size: 1.6rem; margin-bottom: 6px; }
+#quiz-list button:hover { border-color: var(--brand); box-shadow: 0 10px 22px rgba(79, 70, 229, 0.15); }
 
-.question strong { display: block; font-size: 1.1rem; margin-bottom: 8px; }
+/* ---------- Questions ---------- */
+.question {
+  background: white; border: 1px solid var(--line); border-left: 6px solid var(--brand);
+  border-radius: 14px; padding: 18px; margin: 16px 0;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+.question strong { display: block; font-size: 1.12rem; margin-bottom: 8px; }
 
-/* Answer options look like cards and light up when chosen */
 .option {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  margin: 8px 0;
-  font-weight: 400;
-  border: 2px solid var(--line);
-  border-radius: 10px;
-  cursor: pointer;
+  display: flex; align-items: center; gap: 12px; padding: 13px 14px; margin: 8px 0;
+  font-weight: 400; border: 2px solid var(--line); border-radius: 12px; cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
 }
-
 .option:hover { border-color: var(--brand); background: #f5f3ff; }
-.option:has(input:checked) { border-color: var(--brand); background: #e0e7ff; font-weight: 600; }
+.option:has(input:checked) { border-color: var(--brand); background: #e0e7ff; font-weight: 700; }
 .option input { accent-color: var(--brand); width: 18px; height: 18px; }
 
-/* Messages and the score */
-#list-message, #quiz-message { color: var(--bad); font-weight: 600; }
-.error { color: var(--bad); font-weight: 600; }
+/* ---------- Messages and result ---------- */
+#list-message, #quiz-message, .error { color: var(--bad); font-weight: 600; }
 .ok { color: var(--ok); font-weight: 600; }
 
 #result-text {
-  font-size: 1.6rem;
-  font-weight: 700;
-  text-align: center;
-  color: var(--brand);
-  padding: 24px 8px;
+  text-align: center; font-size: 1.7rem; font-weight: 800; color: var(--brand); padding: 10px 8px 20px;
 }
+#result-text::before { content: "\1F389"; display: block; font-size: 3.4rem; margin-bottom: 8px; }
 
-/* Teacher page: results table and code sample */
-table {
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-}
-
-thead th {
-  background: linear-gradient(135deg, var(--brand), var(--brand2));
-  color: white;
-}
-
+/* ---------- Teacher page ---------- */
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); }
+th, td { text-align: left; padding: 12px; }
+thead th { background: linear-gradient(135deg, var(--brand), var(--brand2)); color: white; }
 tbody tr:nth-child(even) { background: #f8fafc; }
 tbody tr:hover { background: #eef2ff; }
-
 code { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; }
+ul#quiz-list { padding-left: 20px; display: block; }
 
-ul { padding-left: 20px; }
+.footer { text-align: center; color: var(--muted); padding: 10px 0 30px; font-size: 0.9rem; }
 
-@media (max-width: 480px) {
-  h1 { font-size: 1.8rem; }
-  section { padding: 16px; }
+@media (max-width: 520px) {
+  h1 { font-size: 2rem; }
+  .topbar { padding: 10px 12px; }
+  .brand span:last-child { display: none; }
 }
